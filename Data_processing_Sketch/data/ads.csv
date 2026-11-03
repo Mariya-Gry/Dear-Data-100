@@ -1,0 +1,39 @@
+id,date,time,medium,category,technique,visual,size,colour,relevance,response,attention,encounters,capture_method
+001,2026-10-20,16:30,street billboard,housing,information,mostly text and property information,small,blue,low,neutral,1,1,memory
+002,2026-10-20,12:00-13:00,Pinterest,groceries/food,humour/wordplay,static image; people cooking; food; slogan text,small,green and pink,medium,hungry,3,2,memory
+003,2026-10-20,12:00-13:00,Pinterest,chewing gum,freshness,static image; packaging; bubble shapes,small,blue pink and purple,low,appealing,3,1,memory
+004,2026-10-20,12:00-13:00,Pinterest,confectionery,seasonal,static image; text; Halloween-themed detail,small,yellow and brown,medium,hungry,2,1,memory
+005,2026-10-20,17:58,community WhatsApp group,community event,information,poster/image and accompanying text; event details,medium,black and yellow,high,interested,5,1,memory
+006,2026-10-21,15:36,bus advertisement,film/entertainment,information,film title and text,big,grey,medium,neutral,2,1,memory
+007,2026-10-21,16:00-17:00,Tiktok shop product listing,home/furniture,price,product listing and packaging,medium,white and grey,high,curious,2,1,memory
+008,2026-10-21,15:42,Instagram video,fitness,facilities,people exercising,medium,green and pink,high,irritated,3,1,memory
+009,2026-10-21,18:00,printed poster in university accommodation common room,accommodation event,information,printed poster; event details and text,small,yellow,low,neutral,3,1,memory
+010,2026-10-22,15:00,Pinterest,confectionery,humour,video; text,small,bright red,low,hungry,2,1,memory
+011,2026-10-22,15:10,Pinterest,home appliance,brand,static image; coffee machine and brand,medium,blue and purple,low,neutral,3,1,memory
+012,2026-10-22,15:30,Pinterest,home/interior design,aesthetic appeal,static image; styled room interior,large,brown and mixed colours,low,appealing,3,1,memory
+013,2026-10-23,14:49,bus shelter poster,food/drink,aspiration/lifestyle/aesthetic appeal,Alpro Barista; four drink varieties,large,brown green and white,medium,hungry,2,1,photograph
+014,2026-10-23,14:48,bus shelter poster,fashion/clothing,aspiration/aesthetic appeal,F&F Style it out; model in dark autumn coat,large,black white and ochre/brown,low,didn't care,1,1,photograph
+015,2026-10-23,14:48,bus shelter poster,workspace/property,information/aspiration,Old Street Workrooms; minimalist design,large,black grey and yellow,low,interested but disliked design,1,1,photograph
+016,2026-10-23,16:23,Train poster,home/appliances,aspiration/emotional appeal,Dimplex electric fires; winter scene,medium,black dark blue and orange,low,cosy/appealing,2,1,photograph
+017,2026-10-23,16:45,Train poster,finance/banking,perks/information,Club Lloyds; green branding; horse silhouette,medium,green and white,low,neutral/ignored,2,1,photograph
+018,2026-10-23,16:57,construction hoarding,education,social proof/institutional information,College of North West London; Ofsted mark,large,purple white and blue,low,neutral,2,1,photograph
+019,2026-10-23,16:29,Underground station lightbox,home/luxury textiles,aesthetic appeal/aspiration/luxury,Yves Delorme The Art of Sleep; QR code,large,beige green and pastel colours,low,aesthetically pleasing,3,1,photograph
+020,2026-10-23,16:46,street flags,real estate/housing,lifestyle/aspiration/information,Quintain Living; repeated burgundy flags,large,burgundy and white,low,boring,3,1,photograph
+021,2026-10-23,12:54,university noticeboard,student society/event,information/social proof/urgency,Orange poster; Why join early?; QR code,small,orange white and black,high,curious/neutral,3,1,photograph
+022,2026-10-23,12:54,university noticeboard,student event/food and drink,community/event appeal,The Sip Society; Sip Meet Connect,medium,brown beige and orange,medium,curious/appealing,4,1,photograph
+023,2026-10-23,12:54,university noticeboard,engineering society,information/free benefits/career aspiration,CSG Engineering Society; free membership,large,red white and black,high,interested/curious,4,1,photograph
+024,2026-10-23,12:54,university noticeboard,cafe/food and drink,price/appetite appeal,Campus Coffee House; smoothies and frappes,medium,brown pink yellow and green,medium,hungry/appealing,4,1,photograph
+025,2026-10-24,13:08,Instagram sponsored post,entertainment/event,seasonal/aesthetic appeal/interest-based,alternative 80s Halloween Night; bats and pumpkins,medium,black white and orange,high,curious/appealing,4,1,screenshot
+028,2026-10-24,15:09,Gmail promotional email,technology/software/productivity,information/innovation/convenience,customisable AI agents; software interface,medium,white black red yellow and green,medium,annoyed,1,1,screenshot
+029,2026-10-24,17:05,Gmail promotional email,technology/software/productivity,convenience/information/efficiency,Grammarly; 5 work tasks; extension interface,medium,white and dark green,high,ignored,1,1,screenshot
+030,2026-10-24,21:09,Instagram sponsored post,food/delivery,discount/price/urgency/convenience,Uber Eats and McDelivery; promotional code,medium,green red yellow and white,medium,hungry/curious/tempted,5,2,screenshot
+031,2026-10-24,17:15,Gmail promotional email,fashion/retail/loyalty,discount/price/loyalty/reward,UO Rewards; points and perks,medium,black white and pastel yellow-blue,high,interested/save to remember,3,1,screenshot
+032,2026-10-24,21:07,YouTube sponsored banner,beauty/haircare,social proof/aesthetic appeal/product benefit,Garnier UK and Boots; five-star rating,medium,pink yellow green and white,medium,appealing,3,1,screenshot
+033,2026-10-24,21:36,Youtube/Yahoo sponsored recommendation,home/construction/renovation,information/professional advice,Research Best Conservatory Roof; Yahoo logo,medium,blue beige and white,low,boring/irritating/ignored,1,1,screenshot
+034,2026-10-25,00:48,dm.at online shop,beauty/cosmetics,aesthetic appeal/social proof,NYX Professional Makeup highlighter; 4.8-star rating,medium,pink lilac and white,high,appealing/curious,4,1,screenshot
+035,2026-10-26,08:53,bus advertisement,entertainment/cinema,social proof/urgency,Wild Horse Nine; red bus-side advert; release 4 November,large,red white and brown,low,neutral/curious,3,1,photograph
+036,2026-10-26,08:54,MIT Technology Review website banner,technology/software/AI,information/value proposition,Pega; dark blue banner; gold coins,medium,blue gold and white,high,curious/neutral,3,1,photograph
+037,2026-10-26,09:46,social media/brand website,beauty/cosmetics/nail polish,aesthetic appeal/variety,essence cosmetics; nail polish bottles on pink steps,medium,pink and multicoloured,medium,appealing/curious,4,1,screenshot
+038,2026-10-27,12:08,bus shelter lightbox,lottery/gambling,urgency/financial aspiration,People's Postcode Lottery; 23.3 million prize,large,red yellow and white,low,neutral/curious,3,1,photograph
+039,2026-10-27,12:08,bus shelter lightbox,food/fast food,appetite appeal/personalisation,Subway; man choosing ingredients; Get Your Own Way,large,black green and yellow,medium,hungry/appealing,4,1,photograph
+040,2026-10-27,18:29,bus advertisement,entertainment/streaming/TV,emotional appeal/dramatic imagery/urgency,Sky; The Good Daughter; premiere 12 November,large,black white and red,low,curious/neutral,3,1,photograph

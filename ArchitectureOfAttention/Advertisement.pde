@@ -149,7 +149,7 @@ class Advertisement
   displayResponse(x, y, diameter);
   
   //Highlight the planet when the mouse is over it
-  if (isHovered(x, y))
+  if (selectedAd == null && !showLegend && isHovered(x, y))
   {
     noFill();
     stroke(255, 220);
@@ -162,7 +162,10 @@ class Advertisement
   {
     float diameter = map(attention, 1, 5, 20, 50);
     
-    return dist(mouseX, mouseY, x, y) < diameter / 2;
+    float mx = (mouseX - offsetX) / interfaceScale;
+    float my = (mouseY - offsetY) / interfaceScale;
+    
+    return dist(mx, my, x, y) < diameter / 2 + 8;
   }
   //Orbit angle represents the advertisement medium
   float getOrbitAngle()

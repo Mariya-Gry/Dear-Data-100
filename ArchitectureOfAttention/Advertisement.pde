@@ -147,6 +147,22 @@ class Advertisement
   
   //Display emotional response 
   displayResponse(x, y, diameter);
+  
+  //Highlight the planet when the mouse is over it
+  if (isHovered(x, y))
+  {
+    noFill();
+    stroke(255, 220);
+    strokeWeight(2);
+    circle(x, y, diameter + 24);
+  }
+  }
+  //Check whether the mouse is over the planet
+  boolean isHovered(float x, float y)
+  {
+    float diameter = map(attention, 1, 5, 20, 50);
+    
+    return dist(mouseX, mouseY, x, y) < diameter / 2;
   }
   //Orbit angle represents the advertisement medium
   float getOrbitAngle()

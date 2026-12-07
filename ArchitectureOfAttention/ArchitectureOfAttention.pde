@@ -4,9 +4,6 @@ Advertisement selectedAd = null;
 //Controls the visibility of the visual guide
 boolean showLegend = false;
 
-//Controls the current visualisation mode
-int currentView = 1;
-
 //Interface fonts
 PFont titleFont;
 PFont bodyFont;
@@ -54,14 +51,6 @@ void draw()
   translate(offsetX, offsetY);
   scale(interfaceScale);
   
-  if (currentView == 2)
-  {
-    displayCity();
-    displayLegend();
-    popMatrix();
-    return;
-  }
-  
   for (int i = 0; i < ads.length; i++)
   {
     int column = i % 15;
@@ -84,10 +73,6 @@ void draw()
 //Select an advertisement when the mouse is clicked 
 void mousePressed()
 {
-  if (currentView != 1)
-  {
-    return;
-  }
   
   if (showLegend)
   {
@@ -291,33 +276,16 @@ void displayHeader()
   
   textAlign(LEFT, TOP);
 }
-//Keyboard navigation
+//Open or close the visual decoding guide
 void keyReleased()
 {
-  if (key =='l' || key == 'L')
+  if (key == 'l' || key == 'L')
   {
     showLegend = !showLegend;
     selectedAd = null;
   }
-  else if (key == '1')
-  {
-    currentView = 1;
-    showLegend = false;
-    selectedAd = null;
-  }
-  else if (key == '2')
-  {
-    currentView = 2;
-    showLegend = false;
-    selectedAd = null;
-  }
-  else if (key == '3')
-  {
-    currentView = 3;
-    showLegend = false;
-    selectedAd = null;
-  }
 }
+
 //Display the visual decoding guide
 void displayLegend()
 {
@@ -327,11 +295,13 @@ void displayLegend()
   }
   
   //Dark background
+  
   noStroke();
   fill(8, 11, 24);
   rect(0, 0, 1200, 800);
   
   textAlign(LEFT, TOP);
+  
   
   textFont(bodyFont);
   textSize(14);
@@ -630,23 +600,4 @@ void displayCategoryKey(float x, float y, color c, String label)
   
   textAlign(LEFT, TOP);
   text(label, x + 22, y);
-}
-
-//Display the cyber city
-void displayCity()
-{
-  textAlign(CENTER, CENTER);
-  textFont(titleFont);
-  textSize(32);
-  fill(100, 210, 230);
-  
-  text("CYBER CITY", 600, 350);
-  
-  textFont(bodyFont);
-  textSize(18);
-  fill(160, 180, 205);
-  
-  text("A digital city of advertising encounters", 600, 400);
-  
-  textAlign(LEFT, TOP);
 }

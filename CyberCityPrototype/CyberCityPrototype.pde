@@ -98,7 +98,10 @@ void draw()
   );
 
   //Interactive camera position
-  updateCamera();
+  if (!showLegend)
+  {
+    updateCamera();
+  }
 
   //Calculate the viewing direction
   float lookX = sin(cameraYaw) * cos(cameraPitch);
@@ -130,15 +133,22 @@ void draw()
 
   setScreenProjection();
 
- displayCityInterface();
-  
-  if (selectedAd != null)
-  {
-    displayCityInformation();
-  }
-
-  hint(ENABLE_DEPTH_TEST);
+ if (showLegend)
+ {
+   displayCityGuide();
+ }
+ else
+ {
+   displayCityInterface();
+   
+   if (selectedAd != null)
+   {
+     displayCityInformation();
+   }
+ }
+ hint(ENABLE_DEPTH_TEST);
 }
+
 
 //Digital ground grid
 void displayGround()
@@ -1164,7 +1174,7 @@ void displayCityInterface()
   //Title background
   noStroke();
   fill(5, 10, 25, 220);
-  rect(20, 20, 520, 105, 8);
+  rect(20, 20, 520, 140, 8);
 
   //Project name
   fill(100, 210, 255);
@@ -1181,6 +1191,12 @@ void displayCityInterface()
   textSize(12);
   text("An immersive interpretation of the advertising environment",
        35, 96);
+       
+   //Dataset overview
+   fill(100, 210, 255);
+   textSize(12);
+   
+   text(advertisements.length + "ADVERTISEMENTS  |  6 DISTRICTS  | 14 CATEGORIES", 35, 120);
 
   //Navigation background
   fill(5, 10, 25, 230);
@@ -1191,9 +1207,386 @@ void displayCityInterface()
   textSize(13);
   textAlign(CENTER, CENTER);
 
-  text("WASD: Move   |   ARROWS: Look   |   Q/E: Height   |   R: Reset   |   CLICK: Inspect",
+  text("WASD: Move   |   ARROWS: Look   |   Q/E: Height   |   R: Reset   |   CLICK: Inspect | L: Guide",
        screenW / 2, screenH - 19);
 
   popMatrix();
   popStyle();
 }
+
+//Display the Cyber City visual decoding guide
+void displayCityGuide()
+{
+  pushStyle();
+  pushMatrix();
+  
+  float s = min(width / 1200.0, height / 700.0);
+  
+  translate((width - 1200 * s) / 2, (height - 700 * s) / 2);
+  
+  scale(s);
+  
+  rectMode(CORNER);
+  textAlign(LEFT, TOP);
+  
+  //Guide background
+  noStroke();
+  fill(5, 10, 25, 250);
+  rect(20, 20, 1160, 660, 12);
+  
+  //Header
+  fill(100, 210, 255);
+  textSize(13);
+  text("THE ARCHITECTURE OF ATTENTION", 45, 40);
+  
+  fill(255);
+  textSize(32);
+  text("CYBER CITY / VISUAL DECODING GUIDE", 45, 65);
+  
+  fill(170, 190, 220);
+  textSize(14);
+  text("Each building represents one advertising observation.", 45, 110);
+  
+  //Return instruction
+  fill(100, 210, 255);
+  text("PRESS L TO RETURN", 980, 40);
+  
+  //Guide sections
+ displayCityAttentionGuide();
+ displayCityRelevanceGuide();
+ displayCityCategoryGuide();
+ displayCityDistrictGuide();
+ displayCityResponseGuide();
+ 
+ popMatrix();
+ popStyle();
+}
+
+//Explain building height
+void displayCityAttentionGuide()
+{
+  textAlign(LEFT, TOP);
+  
+  fill(100, 210, 255);
+  textSize(17);
+  text("01 / ATTENTION", 45, 155);
+  
+  fill(180, 200, 220);
+  textSize(12);
+  text("Building height represents attention level.", 45, 180);
+  
+  for (int i = 1; i <= 5; i++)
+  {
+    float h = map(i, 1, 5, 25, 125);
+    float x = 60 + (i - 1) * 58;
+    
+    fill(15, 35, 55);
+    stroke(100, 210, 255);
+    strokeWeight(1.5);
+    
+    rect(x, 335 - h, 32, h);
+    
+    //Building windows
+    for (float y = 335 - h + 8; y < 330; y += 12)
+    {
+      line(x + 7, y, x + 25, y);
+    }
+    
+    noStroke();
+    fill(255);
+    textSize(12);
+    textAlign(CENTER, TOP);
+    text(i, x + 16, 343);
+  }
+  
+  textAlign(LEFT, TOP);
+}
+
+//Explain building width
+void displayCityRelevanceGuide()
+{
+  fill(180, 140, 255);
+  textSize(17);
+  textAlign(LEFT, TOP);
+  
+  text("02 / RELEVANCE", 45, 390);
+  
+  fill(180, 200, 220);
+  textSize(12);
+  text("Building width represents personal relevance.", 45, 415);
+  
+  String[] labels = {"Low", "Medium", "High"};
+  
+  for (int i = 0; i < 3; i++)
+  {
+    float w = 30 + i * 20;
+    float x = 95 + i * 105;
+    
+    fill(30, 20, 55);
+    stroke(180, 140, 255);
+    strokeWeight(1.5);
+    
+    rect(x - w / 2, 460, w, 110);
+    
+    for (int y = 470; y < 565; y += 15)
+    {
+      line(x - w/2 + 5, y, x + w/2 - 5, y);
+    }
+    
+    noStroke();
+    fill(255);
+    textAlign(CENTER, TOP);
+    text(labels[i], x, 580);
+  }
+  
+  textAlign(LEFT, TOP);
+}
+
+//Explained advertisement category colours
+void displayCityCategoryGuide()
+{
+  textAlign(LEFT, TOP);
+  
+  fill(100, 210, 255);
+  textSize(17);
+  text("03  / CATEGORY", 420, 155);
+  
+  fill(180, 200, 220);
+  textSize(12);
+  text("Neon colour represents advertisement category.", 420, 180);
+  
+  String[] categories = { "Food & Drink", "Entertainment & Culture", "Home & Property", "Fashion", "Technology", "Community & Public", "Education & Career", "Beauty", "Health & Fitness", "Retail", "Finance", "Gambling", "Travel", "Other"};
+    color[] colours = {
+    color(255, 100, 132),
+    color(168, 121, 255),
+    color(54, 214, 231),
+    color(255, 180, 94),
+    color(95, 136, 255),
+    color(104, 214, 160),
+    color(248, 221, 112),
+    color(231, 133, 213),
+    color(255, 121, 87),
+    color(179, 222, 104),
+    color(99, 183, 186),
+    color(210, 82, 130),
+    color(165, 182, 255),
+    color(180, 183, 197)
+  };
+
+  for (int i = 0; i < categories.length; i++)
+  {
+    float y = 210 + i * 28;
+
+    noStroke();
+    fill(colours[i], 35);
+    rect(416, y - 4, 24, 24, 4);
+
+    fill(colours[i]);
+    rect(420, y, 16, 16, 3);
+
+    fill(220, 230, 245);
+    textSize(13);
+    text(categories[i], 450, y);
+  }
+}
+
+//Explain the six advertising districts
+void displayCityDistrictGuide()
+{
+    textAlign(LEFT, TOP);
+    
+    fill(100, 210, 255);
+    textSize(17);
+    text("04 / MEDIUM", 780, 155);
+    
+    fill(180, 200, 220);
+    textSize(12);
+    text("District location represents advertising medium.", 780, 180);
+    
+    //Central road
+    noStroke();
+    fill(20, 35, 55);
+    rect(943, 210, 34, 115);
+    
+    stroke(100, 210, 255);
+    strokeWeight(1);
+    
+    line(943, 210, 943, 325);
+    line(977, 210, 977, 325);
+    
+    stroke(255, 150, 60);
+    line(953, 210, 953, 325);
+    
+    stroke(255, 60, 180);
+    line(967, 210, 967, 325);
+    
+    //Six districts
+    for (int i = 0; i < 6; i++)
+    {
+      float x;
+      
+      if (i < 3)
+      {
+        x = 900 - i * 48;
+      }
+      else
+      {
+        x = 985 + (i - 3) * 48;
+      }
+      
+      fill(15, 30, 50);
+      stroke(100, 210, 255);
+      rect(x, 210, 35, 115, 3);
+      
+      //Miniature buildings
+      for (int j = 0; j < 4; j++)
+      { 
+        fill(100, 210, 255, 40);
+        rect(x + 6, 218 + j * 26, 23, 18);
+      }
+      
+      noStroke();
+      fill(255);
+      textSize(12);
+      textAlign(CENTER, TOP);
+      text( i + 1, x + 17.5, 332);
+    }
+    
+    //District labels
+    textAlign(LEFT, TOP);
+    fill(180, 200, 220);
+    textSize(12);
+    
+    text("1 Social Media", 780, 355);
+    text("2 Transport", 780, 375);
+    text("3 Outdoor", 780, 395);
+    
+    text("4 Email", 980, 355);
+    text("5 Campus", 980, 375);
+    text("6 Web / App", 980, 395);
+  }
+  
+  //Explain emotional responses and repeated encounters
+  void displayCityResponseGuide()
+  {
+    textAlign(LEFT, TOP);
+    
+    fill(100, 210, 255);
+    textSize(17);
+    text("05 / EMOTIONAL RESPONSE", 780, 435);
+    
+    fill(180, 200, 220);
+    textSize(12);
+    text("Rooftop energy patterns represent my reaction.", 780, 460);
+    
+    String[] response = {
+    "Positive", "Negative", "Curious", "Desire", "Mixed", "Neutral" };
+    
+    for (int i = 0; i < response.length; i++)
+    {
+      float x = 805 + (i % 3) * 125;
+      float y = 500 + (i / 3) * 55;
+      
+      stroke(230, 240, 255);
+      strokeWeight(2);
+      noFill();
+      
+      //Positive - vertical rays
+      if (i == 0) 
+      {
+        for (int j = 0; j < 5; j++)
+        {
+          float h = 22 - abs(j - 2) * 5;
+          line(x + j * 9, y, x + j * 9, y - h);
+        }
+      }
+      
+      //Negative - zigzag
+      else if (i == 1)
+      {
+        beginShape();
+        
+        for (int j = 0; j < 9; j++)
+        {
+          float sy = y;
+          
+          if (j % 2 == 1)
+          {
+            sy = y - 18;
+          }
+          
+          vertex(x + j * 5, sy);
+        }
+        
+        endShape();
+      }
+      
+      //Curious - dashed line
+      else if (i == 2)
+      {
+        for (int j = 0; j < 5; j++)
+        {
+          line(x + j * 9, y - 10, x + j * 9 + 5, y - 10);
+        }
+      }
+      
+      //Desire - double energy ring
+      else if (i == 3)
+      {
+        ellipse(x + 18, y - 5, 38, 10);
+        ellipse(x + 18, y - 19, 26, 8);
+      }
+      
+      //Mixed - continous and dashed line
+      else if (i == 4)
+      {
+        line(x, y - 10, x + 18, y - 10);
+        
+        for (int j = 0; j < 3; j++)
+        {
+          line(x + 22 + j * 8, y - 10, x + 26 + j * 8, y - 10);
+        }
+      }
+      
+      //Neutral - no energy pattern 
+      
+      noStroke();
+      fill(220, 230, 245);
+      textSize(12);
+      textAlign(CENTER, TOP);
+      text(response[i], x + 18, y + 7);
+    }
+    
+    //Repeated encounters
+    textAlign(LEFT, TOP);
+    
+    fill(100, 210, 255);
+    textSize(17);
+    text("06 / ENCOUNTERS", 780, 600);
+    
+    for (int i = 0; i < 5; i++)
+    {
+      float x = 790 + i * 17;
+      
+      noStroke();
+      fill(180, 230, 255, 60);
+      circle(x, 638, 14);
+      
+      fill(255);
+      circle(x, 638, 5);
+    }
+    
+    fill(180, 200, 220);
+    textSize(12);
+    text("Each white light = one encounter.", 890, 630);
+  }
+  
+  //Open or close the visual decoding guide
+  void keyPressed()
+  {
+    if (key == 'l' || key == 'L')
+    {
+      showLegend = !showLegend;
+    }
+  }
+      
